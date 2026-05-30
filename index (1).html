@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYTRIX Cloud — 50 GB</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.33.0/webfont/tabler-icons.min.css">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<style>
+:root {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --color-text-primary: #111;
+  --color-text-secondary: #555;
+  --color-text-tertiary: #999;
+  --color-text-info: #2563eb;
+  --color-text-success: #16a34a;
+  --color-text-danger: #dc2626;
+  --color-background-primary: #fff;
+  --color-background-secondary: #f5f5f5;
+  --color-background-success: #dcfce7;
+  --color-background-danger: #fee2e2;
+  --color-border-primary: #111;
+  --color-border-secondary: #ccc;
+  --color-border-tertiary: #e5e5e5;
+  --color-border-danger: #fca5a5;
+  --border-radius-md: 8px;
+  --border-radius-lg: 10px;
+  --border-radius-xl: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-primary: #f0f0f0;
+    --color-text-secondary: #aaa;
+    --color-text-tertiary: #666;
+    --color-text-info: #60a5fa;
+    --color-text-success: #4ade80;
+    --color-text-danger: #f87171;
+    --color-background-primary: #111;
+    --color-background-secondary: #1c1c1c;
+    --color-background-success: #14532d;
+    --color-background-danger: #450a0a;
+    --color-border-primary: #f0f0f0;
+    --color-border-secondary: #333;
+    --color-border-tertiary: #222;
+    --color-border-danger: #7f1d1d;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:var(--color-background-primary);color:var(--color-text-primary);padding:1.5rem;max-width:960px;margin:0 auto}
+#app{padding:1rem 0;min-height:500px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.logo i{font-size:22px;color:var(--color-text-secondary)}
+.search-wrap{flex:1;max-width:320px;position:relative}
+.search-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--color-text-tertiary);pointer-events:none}
+.search-wrap input{width:100%;padding:7px 10px 7px 34px;font-size:14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.search-wrap input:focus{outline:none;border-color:var(--color-border-secondary)}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);cursor:pointer;transition:background 0.15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn:active{transform:scale(0.98)}
+.btn.primary{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.btn.primary:hover{opacity:0.85}
+.btn.danger{color:var(--color-text-danger);border-color:var(--color-border-danger)}
+.btn.danger:hover{background:var(--color-background-danger)}
+.btn i{font-size:15px}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.breadcrumb{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem;flex-wrap:wrap}
+.breadcrumb span{cursor:pointer;color:var(--color-text-info)}
+.breadcrumb span:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--color-text-tertiary)}
+.breadcrumb .current{color:var(--color-text-secondary);cursor:default;text-decoration:none}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.stat-card .label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat-card .value{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.storage-bar{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:1.25rem}
+.storage-bar .bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:8px}
+.bar-track{height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;background:var(--color-text-primary);border-radius:3px;transition:width 0.4s}
+.view-toggle{display:flex;gap:4px;margin-left:auto}
+.view-btn{padding:6px 8px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;color:var(--color-text-secondary);font-size:15px;transition:background 0.15s}
+.view-btn.active{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.file-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 12px;cursor:pointer;transition:border-color 0.15s,background 0.15s;position:relative;text-align:center;user-select:none}
+.file-card:hover{border-color:var(--color-border-secondary);background:var(--color-background-secondary)}
+.file-card.selected{border-color:var(--color-border-primary);background:var(--color-background-secondary)}
+.file-icon{font-size:32px;margin-bottom:8px;display:block}
+.file-name{font-size:12px;font-weight:500;color:var(--color-text-primary);word-break:break-word;line-height:1.4;margin-bottom:3px}
+.file-meta{font-size:11px;color:var(--color-text-tertiary)}
+.file-list{display:flex;flex-direction:column;gap:2px}
+.file-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:var(--border-radius-md);cursor:pointer;transition:background 0.15s;user-select:none}
+.file-row:hover{background:var(--color-background-secondary)}
+.file-row.selected{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary)}
+.file-row .row-icon{font-size:20px;flex-shrink:0;width:28px;text-align:center}
+.file-row .row-name{flex:1;font-size:13px;font-weight:500;color:var(--color-text-primary);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-row .row-meta{font-size:12px;color:var(--color-text-tertiary);flex-shrink:0;text-align:right}
+.file-row .row-date{font-size:12px;color:var(--color-text-tertiary);flex-shrink:0;width:90px;text-align:right}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--color-text-tertiary)}
+.empty-state i{font-size:40px;display:block;margin-bottom:12px}
+.ctx-menu{position:fixed;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:6px;z-index:100;min-width:160px;display:none}
+.ctx-menu.open{display:block}
+.ctx-item{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;border-radius:var(--border-radius-md);cursor:pointer;color:var(--color-text-primary)}
+.ctx-item:hover{background:var(--color-background-secondary)}
+.ctx-item.danger{color:var(--color-text-danger)}
+.ctx-item i{font-size:15px}
+.ctx-sep{height:0.5px;background:var(--color-border-tertiary);margin:4px 0}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;z-index:200}
+.modal-bg.open{display:flex}
+.modal{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-xl);padding:1.5rem;min-width:280px;max-width:380px;width:90%}
+.modal h3{font-size:16px;font-weight:500;margin-bottom:12px;color:var(--color-text-primary)}
+.modal input,.modal select{width:100%;padding:8px 10px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);margin-bottom:12px}
+.modal input:focus,.modal select:focus{outline:none;border-color:var(--color-border-primary)}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end}
+.drop-zone{border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:2rem;text-align:center;margin-bottom:1rem;color:var(--color-text-secondary);font-size:13px;transition:border-color 0.2s,background 0.2s;cursor:pointer}
+.drop-zone.drag-over{border-color:var(--color-text-primary);background:var(--color-background-secondary)}
+.drop-zone i{font-size:28px;display:block;margin-bottom:8px;color:var(--color-text-tertiary)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--color-text-primary);color:var(--color-background-primary);padding:10px 18px;border-radius:var(--border-radius-lg);font-size:13px;z-index:300;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.toast.show{opacity:1}
+.sel-bar{display:none;align-items:center;gap:8px;padding:8px 12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);margin-bottom:1rem;font-size:13px;color:var(--color-text-secondary)}
+.sel-bar.visible{display:flex}
+
+/* ── Login page ── */
+#loginPage{position:fixed;inset:0;display:flex;align-items:stretch;z-index:999}
+#loginPage.hidden{display:none}
+.login-split{display:flex;width:100%;min-height:100vh}
+.login-left{flex:1;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);display:flex;flex-direction:column;justify-content:space-between;padding:3rem;color:#fff;position:relative;overflow:hidden;min-width:0}
+@media(max-width:700px){.login-left{display:none}}
+.login-left::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.login-left-logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:#fff;position:relative;z-index:1}
+.login-left-logo i{font-size:26px;opacity:0.9}
+.login-left-content{position:relative;z-index:1}
+.login-left-content h1{font-size:2rem;font-weight:700;line-height:1.25;margin-bottom:1rem;color:#fff}
+.login-left-content p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7;margin-bottom:2rem}
+.login-feature{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;color:rgba(255,255,255,0.85)}
+.login-feature i{font-size:16px;color:#60a5fa;flex-shrink:0}
+.login-left-footer{font-size:11px;color:rgba(255,255,255,0.4);position:relative;z-index:1}
+.login-right{width:440px;flex-shrink:0;background:var(--color-background-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 2rem;overflow-y:auto}
+@media(max-width:700px){.login-right{width:100%;padding:2rem 1.25rem}}
+.login-card{width:100%;max-width:380px}
+.login-logo-mobile{display:none;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--color-text-primary);margin-bottom:2rem}
+@media(max-width:700px){.login-logo-mobile{display:flex}}
+.login-logo-mobile i{font-size:22px;color:#1d4ed8}
+.login-heading{font-size:22px;font-weight:700;color:var(--color-text-primary);margin-bottom:4px}
+.login-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.75rem}
+.login-field{margin-bottom:14px;position:relative}
+.login-field label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:5px}
+.login-field input{width:100%;padding:10px 12px;font-size:13px;border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);transition:border-color 0.15s,box-shadow 0.15s;outline:none}
+.login-field input:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,0.1)}
+.login-field input.field-error{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,0.08)}
+.login-field .field-msg{font-size:11px;color:var(--color-text-danger);margin-top:4px;display:none}
+.login-field .field-msg.show{display:block}
+.login-field .pw-wrap{position:relative}
+.login-field .pw-wrap input{padding-right:40px}
+.login-field .pw-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);font-size:17px;padding:0;display:flex;transition:color 0.15s}
+.login-field .pw-toggle:hover{color:var(--color-text-primary)}
+.pw-strength{height:3px;border-radius:2px;margin-top:6px;background:var(--color-border-tertiary);overflow:hidden}
+.pw-strength-bar{height:100%;border-radius:2px;transition:width 0.3s,background 0.3s;width:0%}
+.pw-strength-label{font-size:10px;color:var(--color-text-tertiary);margin-top:3px}
+.login-error-box{display:none;align-items:center;gap:8px;font-size:12px;color:var(--color-text-danger);background:var(--color-background-danger);border:1px solid var(--color-border-danger);border-radius:var(--border-radius-md);padding:9px 12px;margin-bottom:14px}
+.login-error-box.show{display:flex}
+.login-error-box i{font-size:15px;flex-shrink:0}
+.login-success-box{display:none;align-items:center;gap:8px;font-size:12px;color:var(--color-text-success);background:var(--color-background-success);border:1px solid #86efac;border-radius:var(--border-radius-md);padding:9px 12px;margin-bottom:14px}
+.login-success-box.show{display:flex}
+.login-success-box i{font-size:15px;flex-shrink:0}
+.login-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;margin-top:-4px}
+.login-remember{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;user-select:none}
+.login-remember input[type=checkbox]{width:14px;height:14px;accent-color:#1d4ed8;cursor:pointer}
+.forgot-link{font-size:12px;color:#1d4ed8;cursor:pointer;text-decoration:none;background:none;border:none;padding:0;font-family:var(--font-sans)}
+.forgot-link:hover{text-decoration:underline}
+.login-submit{width:100%;padding:11px;font-size:14px;font-weight:600;background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border:none;border-radius:var(--border-radius-md);cursor:pointer;transition:opacity 0.15s,transform 0.1s,box-shadow 0.15s;box-shadow:0 2px 8px rgba(29,78,216,0.25);letter-spacing:0.01em}
+.login-submit:hover{opacity:0.92;box-shadow:0 4px 14px rgba(29,78,216,0.35)}
+.login-submit:active{transform:scale(0.99)}
+.login-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.login-divider{display:flex;align-items:center;gap:10px;margin:18px 0;font-size:12px;color:var(--color-text-tertiary)}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--color-border-tertiary)}
+.oauth-stack{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.oauth-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);cursor:pointer;transition:background 0.15s,box-shadow 0.15s;font-family:var(--font-sans);background:#fff;border:1px solid #dadce0;color:#3c4043}
+.oauth-btn:hover{background:#f8f9fa;box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.oauth-btn:active{background:#f1f3f4}
+.oauth-btn.gcp{border-color:#1a73e8;color:#1a73e8}
+.oauth-btn.gcp:hover{background:#f0f4ff;box-shadow:0 1px 4px rgba(26,115,232,0.15)}
+.oauth-btn-label{flex:1;text-align:left}
+.oauth-btn-badge{font-size:10px;background:#e8f0fe;color:#1a73e8;padding:2px 7px;border-radius:10px;font-weight:600}
+.login-hint{margin-top:1.25rem;padding:10px 13px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:12px;color:var(--color-text-secondary);line-height:1.75;border:1px solid var(--color-border-tertiary)}
+.login-hint b{color:var(--color-text-primary)}
+.login-hint code{font-size:11px;background:var(--color-background-primary);padding:1px 5px;border-radius:4px;border:0.5px solid var(--color-border-tertiary)}
+.login-footer{margin-top:1.5rem;font-size:12px;color:var(--color-text-tertiary);text-align:center}
+.login-footer a{color:#1d4ed8;cursor:pointer}
+.login-footer a:hover{text-decoration:underline}
+.gcpnotice{font-size:11px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:var(--border-radius-md);padding:9px 12px;margin-top:6px;line-height:1.65;display:none}
+.gcpnotice.show{display:block}
+@media(prefers-color-scheme:dark){.gcpnotice{background:#451a03;border-color:#d97706;color:#fde68a}.oauth-btn{background:#1c1c1c;border-color:#333;color:#d0d0d0}.oauth-btn:hover{background:#262626}.oauth-btn.gcp{border-color:#1d4ed8;color:#60a5fa}.oauth-btn.gcp:hover{background:#1e3a5f}}
+/* ── Forgot password overlay ── */
+.forgot-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:1100;padding:1.5rem}
+.forgot-overlay.open{display:flex}
+.forgot-box{background:var(--color-background-primary);border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-xl);padding:2rem;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.forgot-box h3{font-size:17px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px}
+.forgot-box p{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem;line-height:1.6}
+.forgot-box .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem}
+.pw-strength{height:3px;border-radius:2px;margin-top:6px;background:var(--color-border-tertiary);overflow:hidden}
+.pw-strength-bar{height:100%;border-radius:2px;transition:width 0.3s,background 0.3s;width:0%}
+.pw-strength-label{font-size:10px;color:var(--color-text-tertiary);margin-top:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Google Cloud Console panel ── */
+.gcp-panel{display:none;padding:0}
+.gcp-panel.active{display:block}
+.gcp-topbar-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:background 0.15s}
+.gcp-topbar-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.gcp-topbar-btn.active-view{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.gcp-topbar-btn i{font-size:14px}
+.gcp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px}
+.gcp-title{display:flex;align-items:center;gap:10px}
+.gcp-title h2{font-size:17px;font-weight:600;color:var(--color-text-primary)}
+.gcp-badge{font-size:11px;padding:2px 8px;border-radius:20px;background:#e8f0fe;color:#1a73e8;font-weight:500}
+@media (prefers-color-scheme:dark){.gcp-badge{background:#1c2c52;color:#60a5fa}}
+.gcp-section{margin-bottom:1.5rem}
+.gcp-section-title{font-size:12px;font-weight:600;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+.gcp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gcp-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;cursor:pointer;transition:border-color 0.15s,box-shadow 0.15s}
+.gcp-card:hover{border-color:var(--color-border-secondary);box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.gcp-card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gcp-card-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.gcp-card-label{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.gcp-card-sub{font-size:11px;color:var(--color-text-tertiary)}
+.gcp-card-value{font-size:22px;font-weight:600;color:var(--color-text-primary);margin-bottom:2px}
+.gcp-card-trend{font-size:11px;color:var(--color-text-success)}
+.gcp-table{width:100%;border-collapse:collapse;font-size:13px}
+.gcp-table th{text-align:left;padding:8px 10px;font-size:11px;font-weight:600;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.04em;border-bottom:0.5px solid var(--color-border-tertiary)}
+.gcp-table td{padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle}
+.gcp-table tr:last-child td{border-bottom:none}
+.gcp-table tr:hover td{background:var(--color-background-secondary)}
+.gcp-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500}
+.gcp-status::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.gcp-status.running::before{background:#16a34a}
+.gcp-status.running{color:var(--color-text-success)}
+.gcp-status.stopped::before{background:#999}
+.gcp-status.stopped{color:var(--color-text-secondary)}
+.gcp-status.error::before{background:#dc2626}
+.gcp-status.error{color:var(--color-text-danger)}
+.gcp-status.pending::before{background:#d97706}
+.gcp-status.pending{color:#d97706}
+.gcp-chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.gcp-nav{display:flex;gap:4px;margin-bottom:1.25rem;flex-wrap:wrap}
+.gcp-nav-btn{padding:6px 12px;font-size:12px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:background 0.15s}
+.gcp-nav-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.gcp-nav-btn.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.gcp-project-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:1.25rem;font-size:12px}
+.gcp-project-bar i{color:var(--color-text-tertiary);font-size:14px}
+.gcp-project-bar select{border:none;background:transparent;color:var(--color-text-primary);font-size:12px;cursor:pointer;flex:1}
+.gcp-project-bar select:focus{outline:none}
+.gcp-mini-chart{display:flex;align-items:flex-end;gap:2px;height:32px}
+.gcp-mini-chart span{flex:1;background:var(--color-text-primary);border-radius:2px 2px 0 0;opacity:0.15;transition:opacity 0.15s}
+.gcp-mini-chart span:last-child{opacity:0.9}
+.gcp-mini-chart span:nth-last-child(2){opacity:0.65}
+.gcp-mini-chart span:nth-last-child(3){opacity:0.45}
+.gcp-alert{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--border-radius-md);font-size:12px;margin-bottom:10px}
+.gcp-alert.info{background:#eff6ff;border:0.5px solid #bfdbfe;color:#1d4ed8}
+.gcp-alert.warning{background:#fffbeb;border:0.5px solid #fde68a;color:#92400e}
+@media(prefers-color-scheme:dark){.gcp-alert.info{background:#1e3a5f;border-color:#1d4ed8;color:#93c5fd}.gcp-alert.warning{background:#451a03;border-color:#d97706;color:#fde68a}}
+.gcp-alert i{font-size:15px;flex-shrink:0;margin-top:1px}
+
+/* ── Auth tabs ── */
+.auth-tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:1px solid var(--color-border-tertiary)}
+.auth-tab{flex:1;padding:10px;font-size:13px;font-weight:500;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--color-text-tertiary);transition:color 0.15s,border-color 0.15s;margin-bottom:-1px}
+.auth-tab.active{color:#1d4ed8;border-bottom-color:#1d4ed8}
+.auth-tab:hover:not(.active){color:var(--color-text-secondary)}
+</style>
+</head>
+<body>
+
+<!-- Forgot Password overlay -->
+<div class="forgot-overlay" id="forgotOverlay">
+  <div class="forgot-box">
+    <h3><i class="ti ti-lock-open" style="margin-right:6px;color:#1d4ed8"></i>Reset password</h3>
+    <p>Enter your email and we'll send you a reset link (demo: just shows a confirmation).</p>
+    <div class="login-field">
+      <label for="forgotEmail">Email address</label>
+      <input type="email" id="forgotEmail" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div id="forgotMsg" style="display:none;font-size:12px;margin-top:6px;padding:8px 11px;border-radius:8px"></div>
+    <div class="actions">
+      <button class="btn" onclick="document.getElementById('forgotOverlay').classList.remove('open')">Cancel</button>
+      <button class="btn primary" onclick="submitForgot()"><i class="ti ti-send" style="font-size:14px"></i> Send link</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login / Sign Up Page -->
+<div id="loginPage">
+  <div class="login-split">
+
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+      <div class="login-left-logo"><i class="ti ti-cloud"></i> HYTRIX Cloud</div>
+      <div class="login-left-content">
+        <h1>Your files,<br>everywhere.</h1>
+        <p>50 GB of free cloud storage. Secure, fast, and always accessible from any device.</p>
+        <div class="login-feature"><i class="ti ti-shield-lock"></i> End-to-end encrypted storage</div>
+        <div class="login-feature"><i class="ti ti-devices"></i> Access from any device</div>
+        <div class="login-feature"><i class="ti ti-users"></i> Easy sharing &amp; collaboration</div>
+        <div class="login-feature"><i class="ti ti-brand-google"></i> Sign in with Google or Gmail</div>
+      </div>
+      <div class="login-left-footer">© 2025 HYTRIX Cloud · 50 GB free · All rights reserved</div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">
+      <div class="login-card">
+        <div class="login-logo-mobile"><i class="ti ti-cloud"></i> HYTRIX Cloud</div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabSignIn" onclick="switchTab('signin')">Sign in</button>
+          <button class="auth-tab" id="tabSignUp" onclick="switchTab('signup')">Sign up</button>
+        </div>
+
+        <!-- ── SIGN IN ── -->
+        <div id="signinPanel">
+          <p class="login-heading">Welcome back</p>
+          <p class="login-sub">Sign in to your 50 GB cloud storage</p>
+
+          <div class="login-error-box" id="loginError"><i class="ti ti-alert-circle"></i><span id="loginErrorMsg">Sign-in failed. Please try again.</span></div>
+
+          <!-- OAuth buttons -->
+          <div class="oauth-stack">
+            <button class="oauth-btn" onclick="signInWithGoogle()">
+              <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+                <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+                <path d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z" fill="#FBBC05"/>
+                <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.962L3.964 6.294C4.672 4.167 6.656 3.58 9 3.58z" fill="#EA4335"/>
+              </svg>
+              <span class="oauth-btn-label">Continue with Google</span>
+            </button>
+
+          </div>
+
+          <div class="login-divider"><span>or continue with email</span></div>
+
+          <div class="login-field">
+            <label for="loginEmail">Email address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" oninput="clearLoginError()" onkeydown="if(event.key==='Enter')document.getElementById('loginPassword').focus()">
+          </div>
+          <div class="login-field">
+            <label for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" oninput="clearLoginError()" onkeydown="if(event.key==='Enter')submitLogin()">
+              <button class="pw-toggle" type="button" onclick="togglePw('loginPassword','pwToggleIcon')" title="Show/hide password"><i class="ti ti-eye" id="pwToggleIcon"></i></button>
+            </div>
+          </div>
+
+          <div class="login-row">
+            <label class="login-remember"><input type="checkbox" id="rememberMe"> Remember me</label>
+            <button class="forgot-link" onclick="openForgot()">Forgot password?</button>
+          </div>
+
+          <button class="login-submit" id="signinBtn" onclick="submitLogin()">Sign in</button>
+
+          <div class="login-hint">
+            <b>Demo account</b><br>
+            Email: <code>demo@hytrix.cloud</code> &nbsp;·&nbsp; Password: <code>demo1234</code>
+          </div>
+          <div class="login-footer">Don't have an account? <a onclick="switchTab('signup')">Sign up free</a></div>
+        </div><!-- end signinPanel -->
+
+        <!-- ── SIGN UP ── -->
+        <div id="signupPanel" style="display:none">
+          <p class="login-heading">Create account</p>
+          <p class="login-sub">Get 50 GB of free cloud storage</p>
+
+          <div class="login-error-box" id="signupError"><i class="ti ti-alert-circle"></i><span id="signupErrorMsg"></span></div>
+          <div class="login-success-box" id="signupSuccess"><i class="ti ti-circle-check"></i><span id="signupSuccessMsg"></span></div>
+
+          <!-- OAuth buttons -->
+          <div class="oauth-stack">
+            <button class="oauth-btn" onclick="signInWithGoogle()">
+              <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+                <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+                <path d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z" fill="#FBBC05"/>
+                <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.962L3.964 6.294C4.672 4.167 6.656 3.58 9 3.58z" fill="#EA4335"/>
+              </svg>
+              <span class="oauth-btn-label">Sign up with Google</span>
+            </button>
+
+          </div>
+          <div class="login-divider"><span>or sign up with email</span></div>
+
+          <div class="login-field">
+            <label for="signupName">Full name</label>
+            <input type="text" id="signupName" placeholder="Your name" autocomplete="name" oninput="clearSignupError()" onkeydown="if(event.key==='Enter')document.getElementById('signupEmail').focus()">
+            <div class="field-msg" id="nameMsg">Please enter your full name.</div>
+          </div>
+          <div class="login-field">
+            <label for="signupEmail">Email address</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" oninput="clearSignupError()" onkeydown="if(event.key==='Enter')document.getElementById('signupPassword').focus()">
+            <div class="field-msg" id="emailMsg">Please enter a valid email address.</div>
+          </div>
+          <div class="login-field">
+            <label for="signupPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupPassword" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkPasswordStrength(this.value);clearSignupError()" onkeydown="if(event.key==='Enter')document.getElementById('signupConfirm').focus()">
+              <button class="pw-toggle" type="button" onclick="togglePw('signupPassword','signupPwIcon')"><i class="ti ti-eye" id="signupPwIcon"></i></button>
+            </div>
+            <div class="pw-strength"><div class="pw-strength-bar" id="pwStrengthBar"></div></div>
+            <div class="pw-strength-label" id="pwStrengthLabel"></div>
+            <div class="field-msg" id="pwMsg">Password must be at least 8 characters.</div>
+          </div>
+          <div class="login-field">
+            <label for="signupConfirm">Confirm password</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupConfirm" placeholder="Re-enter password" autocomplete="new-password" oninput="clearSignupError()" onkeydown="if(event.key==='Enter')submitSignup()">
+              <button class="pw-toggle" type="button" onclick="togglePw('signupConfirm','signupConfirmIcon')"><i class="ti ti-eye" id="signupConfirmIcon"></i></button>
+            </div>
+            <div class="field-msg" id="confirmMsg">Passwords do not match.</div>
+          </div>
+
+          <button class="login-submit" id="signupBtn" onclick="submitSignup()">Create free account</button>
+          <div class="login-footer" style="margin-top:1rem">Already have an account? <a onclick="switchTab('signin')">Sign in</a></div>
+        </div><!-- end signupPanel -->
+
+      </div>
+    </div><!-- end login-right -->
+  </div><!-- end login-split -->
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="logo"><i class="ti ti-cloud" aria-hidden="true"></i> HYTRIX Cloud <span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--color-background-success);color:var(--color-text-success);font-weight:500;margin-left:4px">50 GB</span></div>
+    <div class="search-wrap">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input type="text" id="searchInput" placeholder="Search files and folders…" oninput="state.selection=[];updateSelBar();renderFiles();updateToolbar()">
+    </div>
+  </div>
+
+  <div class="stats-row" id="statsRow"></div>
+  <div class="storage-bar">
+    <div class="bar-label"><span>Storage used</span><span id="storageLabel">0 B / 50 GB</span></div>
+    <div class="bar-track"><div class="bar-fill" id="storageFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn primary" onclick="openUploadModal()"><i class="ti ti-upload" aria-hidden="true"></i> Upload</button>
+    <button class="btn" onclick="openNewFolder()"><i class="ti ti-folder-plus" aria-hidden="true"></i> New folder</button>
+    <button class="btn" id="downloadBtn" onclick="downloadSelected()" disabled><i class="ti ti-download" aria-hidden="true"></i> Download</button>
+    <button class="btn" id="renameBtn" onclick="renameSelected()" disabled><i class="ti ti-edit" aria-hidden="true"></i> Rename</button>
+    <button class="btn" id="moveBtn" onclick="moveSelected()" disabled><i class="ti ti-arrows-move" aria-hidden="true"></i> Move</button>
+    <button class="btn danger" id="deleteBtn" onclick="deleteSelected()" disabled><i class="ti ti-trash" aria-hidden="true"></i> Delete</button>
+    <div class="view-toggle">
+      <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid view"><i class="ti ti-layout-grid" aria-hidden="true"></i></button>
+      <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List view"><i class="ti ti-list" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div class="sel-bar" id="selBar"><i class="ti ti-check" aria-hidden="true"></i><span id="selCount">0 items selected</span><button class="btn" style="margin-left:auto;padding:4px 10px;font-size:12px" onclick="clearSelection()">Clear</button></div>
+  <div id="fileContainer"></div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" onclick="ctxOpen()"><i class="ti ti-folder-open" aria-hidden="true"></i> Open</div>
+  <div class="ctx-item" onclick="ctxDownload()"><i class="ti ti-download" aria-hidden="true"></i> Download</div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" onclick="ctxRename()"><i class="ti ti-edit" aria-hidden="true"></i> Rename</div>
+  <div class="ctx-item" onclick="ctxMove()"><i class="ti ti-arrows-move" aria-hidden="true"></i> Move to…</div>
+  <div class="ctx-item" onclick="ctxDuplicate()"><i class="ti ti-copy" aria-hidden="true"></i> Duplicate</div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" onclick="ctxDetails()"><i class="ti ti-info-circle" aria-hidden="true"></i> Details</div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item danger" onclick="ctxDelete()"><i class="ti ti-trash" aria-hidden="true"></i> Delete</div>
+</div>
+
+<div class="modal-bg" id="uploadModal">
+  <div class="modal">
+    <h3><i class="ti ti-upload" style="margin-right:6px" aria-hidden="true"></i>Upload files</h3>
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event)">
+      <i class="ti ti-cloud-upload" aria-hidden="true"></i>
+      Drag files here or click to browse
+    </div>
+    <input type="file" id="fileInput" multiple style="display:none" onchange="handleFileSelect(this.files)">
+    <div id="uploadPreview" style="font-size:12px;color:var(--color-text-secondary);margin-bottom:12px;max-height:80px;overflow-y:auto"></div>
+    <div class="actions">
+      <button class="btn" onclick="closeModal('uploadModal')">Cancel</button>
+      <button class="btn primary" onclick="confirmUpload()"><i class="ti ti-check" aria-hidden="true"></i> Upload</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="nameModal">
+  <div class="modal">
+    <h3 id="nameModalTitle">New folder</h3>
+    <input type="text" id="nameInput" placeholder="Enter name…" onkeydown="if(event.key==='Enter')confirmName()">
+    <div class="actions">
+      <button class="btn" onclick="closeModal('nameModal')">Cancel</button>
+      <button class="btn primary" onclick="confirmName()" id="nameConfirmBtn">Create</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="moveModal">
+  <div class="modal">
+    <h3>Move to folder</h3>
+    <select id="moveDest" style="margin-bottom:12px"></select>
+    <div class="actions">
+      <button class="btn" onclick="closeModal('moveModal')">Cancel</button>
+      <button class="btn primary" onclick="confirmMove()">Move</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="detailsModal">
+  <div class="modal" style="min-width:300px">
+    <h3 id="detailsTitle">File details</h3>
+    <div id="detailsBody" style="font-size:13px;color:var(--color-text-secondary);line-height:1.9"></div>
+    <div class="actions" style="margin-top:14px">
+      <button class="btn primary" onclick="closeModal('detailsModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="deleteModal">
+  <div class="modal">
+    <h3><i class="ti ti-trash" style="margin-right:6px;color:var(--color-text-danger)" aria-hidden="true"></i>Confirm Delete</h3>
+    <p id="deleteConfirmMsg" style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem;line-height:1.5"></p>
+    <div class="actions">
+      <button class="btn" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="btn danger" onclick="confirmDelete()"><i class="ti ti-trash" aria-hidden="true"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY_PREFIX = 'hytrixcloud_files_';
+const MAX_BYTES = 50 * 1024 * 1024 * 1024;
+
+let state = {files:[], view:'grid', currentPath:'/', selection:[], pendingFiles:[], pendingAction:null, ctxTarget:null, renameTarget:null};
+
+function getStorageKey(){
+  try {
+    const u = JSON.parse(sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY) || 'null');
+    return STORAGE_KEY_PREFIX + (u && u.email ? u.email.toLowerCase().replace(/[^a-z0-9]/g,'_') : 'guest');
+  } catch(e){ return STORAGE_KEY_PREFIX + 'guest'; }
+}
+
+// In-memory fallback storage when window.storage is not available
+const memStore = {};
+const storage = window.storage || {
+  get: async (key) => memStore[key] ? {key, value: memStore[key]} : null,
+  set: async (key, value) => { memStore[key] = value; return {key, value}; }
+};
+
+async function loadState(){
+  try {
+    const r = await storage.get(getStorageKey());
+    if(r && r.value){
+      state.files = JSON.parse(r.value);
+    } else {
+      // Fallback to localStorage
+      const local = localStorage.getItem(getStorageKey());
+      if(local) state.files = JSON.parse(local);
+      else { state.files = getSampleFiles(); await saveState(); }
+    }
+  } catch(e) {
+    try {
+      const local = localStorage.getItem(getStorageKey());
+      if(local) state.files = JSON.parse(local);
+      else { state.files = getSampleFiles(); await saveState(); }
+    } catch(e2){
+      state.files = getSampleFiles();
+    }
+  }
+  render();
+}
+
+async function saveState(){
+  try { await storage.set(getStorageKey(), JSON.stringify(state.files)); } catch(e){
+    // Fallback to localStorage
+    try { localStorage.setItem(getStorageKey(), JSON.stringify(state.files)); } catch(e2){}
+  }
+}
+
+function getSampleFiles(){
+  return [];
+}
+
+function uid(){return Math.random().toString(36).slice(2,10)}
+
+function filesInPath(){
+  let q=(document.getElementById('searchInput')||{}).value||'';
+  if(q) return state.files.filter(f=>f.name.toLowerCase().includes(q.toLowerCase()));
+  return state.files.filter(f=>f.path===state.currentPath);
+}
+
+function render(){ renderStats(); renderBreadcrumb(); renderFiles(); updateToolbar(); }
+
+function renderStats(){
+  const all=state.files.filter(f=>f.type==='file');
+  const totalSize=all.reduce((a,f)=>a+f.size,0);
+  const folders=state.files.filter(f=>f.type==='folder').length;
+  const pct=Math.min(100,(totalSize/MAX_BYTES)*100);
+  document.getElementById('statsRow').innerHTML=`
+    <div class="stat-card"><div class="label">Total files</div><div class="value">${all.length}</div></div>
+    <div class="stat-card"><div class="label">Folders</div><div class="value">${folders}</div></div>
+    <div class="stat-card"><div class="label">Used</div><div class="value">${fmtSize(totalSize)}</div></div>
+    <div class="stat-card"><div class="label">Free space</div><div class="value">${fmtSize(MAX_BYTES-totalSize)}</div></div>
+  `;
+  document.getElementById('storageLabel').textContent=`${fmtSize(totalSize)} / 50 GB`;
+  document.getElementById('storageFill').style.width=pct.toFixed(2)+'%';
+}
+
+function renderBreadcrumb(){
+  const parts=state.currentPath.split('/').filter(Boolean);
+  let html=`<span onclick="navigate('/')"><i class="ti ti-home" style="font-size:14px" aria-hidden="true"></i></span>`;
+  let p='/';
+  for(const part of parts){
+    p+=part+'/';
+    const cp=p;
+    if(cp===state.currentPath) html+=`<span class="sep">›</span><span class="current">${part}</span>`;
+    else html+=`<span class="sep">›</span><span onclick="navigate('${cp}')">${part}</span>`;
+  }
+  document.getElementById('breadcrumb').innerHTML=html;
+}
+
+function renderFiles(){
+  const files=filesInPath();
+  const cont=document.getElementById('fileContainer');
+  if(!files.length){ cont.innerHTML=`<div class="empty-state"><i class="ti ti-inbox" aria-hidden="true"></i><p>No files here yet</p></div>`; return; }
+  const sorted=[...files].sort((a,b)=>{ if(a.type===b.type) return a.name.localeCompare(b.name); return a.type==='folder'?-1:1; });
+  if(state.view==='grid') cont.innerHTML=`<div class="file-grid">${sorted.map(fileCardHTML).join('')}</div>`;
+  else cont.innerHTML=`<div class="file-list">${sorted.map(fileRowHTML).join('')}</div>`;
+  cont.querySelectorAll('[data-id]').forEach(el=>{
+    el.addEventListener('click',e=>handleClick(e,el.dataset.id));
+    el.addEventListener('dblclick',e=>handleDblClick(e,el.dataset.id));
+    el.addEventListener('contextmenu',e=>handleCtx(e,el.dataset.id));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ handleDblClick(e,el.dataset.id); } if(e.key===' '){ e.preventDefault(); handleClick(e,el.dataset.id); } });
+  });
+}
+
+function fileCardHTML(f){ const sel=state.selection.includes(f.id)?'selected':''; return `<div class="file-card ${sel}" data-id="${f.id}" tabindex="0"><span class="file-icon" aria-hidden="true">${fileIcon(f)}</span><div class="file-name">${esc(f.name)}</div><div class="file-meta">${f.type==='folder'?'Folder':fmtSize(f.size)}</div></div>`; }
+function fileRowHTML(f){ const sel=state.selection.includes(f.id)?'selected':''; return `<div class="file-row ${sel}" data-id="${f.id}" tabindex="0"><span class="row-icon" aria-hidden="true">${fileIcon(f)}</span><span class="row-name">${esc(f.name)}</span><span class="row-meta">${f.type==='folder'?'—':fmtSize(f.size)}</span><span class="row-date">${fmtDate(f.modified)}</span></div>`; }
+
+function fileIcon(f){
+  if(f.type==='folder') return '<i class="ti ti-folder" style="color:#EF9F27"></i>';
+  const icons={pdf:'ti-file-type-pdf',doc:'ti-file-type-doc',docx:'ti-file-type-docx',xls:'ti-file-type-xls',xlsx:'ti-file-type-xls',txt:'ti-file-description',js:'ti-brand-javascript',ts:'ti-brand-typescript',json:'ti-file-type-json',jpg:'ti-photo',jpeg:'ti-photo',png:'ti-photo',gif:'ti-photo',svg:'ti-vector',mp3:'ti-music',mp4:'ti-video',zip:'ti-file-zip',csv:'ti-table',html:'ti-brand-html5',css:'ti-file-type-css'};
+  return `<i class="ti ${icons[(f.ext||'').toLowerCase()]||'ti-file'}"></i>`;
+}
+
+function handleClick(e,id){
+  if(e.metaKey||e.ctrlKey){ const idx=state.selection.indexOf(id); if(idx>-1) state.selection.splice(idx,1); else state.selection.push(id); }
+  else if(e.shiftKey&&state.selection.length>0){ const files=filesInPath(); const ids=files.map(f=>f.id); const last=state.selection[state.selection.length-1]; const a=ids.indexOf(last),b=ids.indexOf(id); ids.slice(Math.min(a,b),Math.max(a,b)+1).forEach(rid=>{ if(!state.selection.includes(rid)) state.selection.push(rid); }); }
+  else state.selection=[id];
+  updateSelBar(); renderFiles(); updateToolbar();
+}
+function navigate(path){ state.currentPath=path; state.selection=[]; render(); }
+function handleCtx(e,id){ e.preventDefault(); if(!state.selection.includes(id)) state.selection=[id]; state.ctxTarget=id; renderFiles(); updateToolbar(); const menu=document.getElementById('ctxMenu'); menu.style.left=Math.min(e.clientX,window.innerWidth-170)+'px'; menu.style.top=Math.min(e.clientY,window.innerHeight-220)+'px'; menu.classList.add('open'); }
+document.addEventListener('click',e=>{ if(!e.target.closest('#ctxMenu')) document.getElementById('ctxMenu').classList.remove('open'); });
+
+function handleDblClick(e,id){ const f=state.files.find(x=>x.id===id); if(f&&f.type==='folder') navigate(state.currentPath+f.name+'/'); else if(f) openDetails(f); }
+function openDetails(f){ document.getElementById('detailsTitle').textContent=f.name; document.getElementById('detailsBody').innerHTML=`<div><b>Type:</b> ${f.type==='folder'?'Folder':(f.ext||'Unknown').toUpperCase()+' file'}</div><div><b>Size:</b> ${f.type==='folder'?'—':fmtSize(f.size)}</div><div><b>Path:</b> ${f.path}</div><div><b>Modified:</b> ${new Date(f.modified).toLocaleString()}</div><div><b>ID:</b> <code>${f.id}</code></div>`; openModal('detailsModal'); }
+function ctxOpen(){ if(!state.ctxTarget) return; const f=state.files.find(x=>x.id===state.ctxTarget); document.getElementById('ctxMenu').classList.remove('open'); if(f&&f.type==='folder') navigate(state.currentPath+f.name+'/'); else if(f) openDetails(f); }
+function ctxDetails(){ const f=state.files.find(x=>x.id===state.ctxTarget); if(!f) return; document.getElementById('ctxMenu').classList.remove('open'); openDetails(f); }
+function ctxDownload(){ downloadSelected(); document.getElementById('ctxMenu').classList.remove('open'); }
+function ctxRename(){ renameSelected(); document.getElementById('ctxMenu').classList.remove('open'); }
+function ctxMove(){ moveSelected(); document.getElementById('ctxMenu').classList.remove('open'); }
+function ctxDelete(){ deleteSelected(); document.getElementById('ctxMenu').classList.remove('open'); }
+function ctxDuplicate(){ if(!state.ctxTarget) return; const f=state.files.find(x=>x.id===state.ctxTarget); if(!f) return; state.files.push({...f,id:uid(),name:'Copy of '+f.name,modified:Date.now()}); saveState(); render(); toast('Duplicated "'+f.name+'"'); document.getElementById('ctxMenu').classList.remove('open'); }
+
+function updateToolbar(){ const s=state.selection.length; document.getElementById('downloadBtn').disabled=s===0; document.getElementById('renameBtn').disabled=s!==1; document.getElementById('moveBtn').disabled=s===0; document.getElementById('deleteBtn').disabled=s===0; }
+function updateSelBar(){ const bar=document.getElementById('selBar'); const n=state.selection.length; if(n>0){ bar.classList.add('visible'); document.getElementById('selCount').textContent=n+' item'+(n>1?'s':'')+' selected'; } else bar.classList.remove('visible'); }
+function clearSelection(){ state.selection=[]; updateSelBar(); renderFiles(); updateToolbar(); }
+function setView(v){ state.view=v; document.getElementById('gridViewBtn').classList.toggle('active',v==='grid'); document.getElementById('listViewBtn').classList.toggle('active',v==='list'); renderFiles(); }
+
+function openUploadModal(){ state.pendingFiles=[]; document.getElementById('uploadPreview').innerHTML=''; openModal('uploadModal'); }
+function handleDrop(e){ e.preventDefault(); document.getElementById('dropZone').classList.remove('drag-over'); handleFileSelect(e.dataTransfer.files); }
+function handleFileSelect(files){ state.pendingFiles=Array.from(files); document.getElementById('uploadPreview').innerHTML=state.pendingFiles.map(f=>`<div>📄 ${esc(f.name)} (${fmtSize(f.size)})</div>`).join(''); }
+function confirmUpload(){
+  if(!state.pendingFiles.length){ toast('No files selected'); return; }
+  const totalUsed=state.files.filter(f=>f.type==='file').reduce((a,f)=>a+f.size,0);
+  const newSize=state.pendingFiles.reduce((a,f)=>a+f.size,0);
+  if(totalUsed+newSize>MAX_BYTES){ toast('Not enough space (50 GB limit)'); return; }
+  state.pendingFiles.forEach(f=>{ const ext=f.name.split('.').pop().toLowerCase(); state.files.push({id:uid(),name:f.name,type:'file',ext,path:state.currentPath,size:f.size,modified:Date.now()}); });
+  saveState(); closeModal('uploadModal'); render(); toast(`Uploaded ${state.pendingFiles.length} file${state.pendingFiles.length>1?'s':''}`);
+}
+
+function openNewFolder(){ state.pendingAction='newFolder'; document.getElementById('nameModalTitle').textContent='New folder'; document.getElementById('nameInput').value=''; document.getElementById('nameConfirmBtn').textContent='Create'; openModal('nameModal'); setTimeout(()=>document.getElementById('nameInput').focus(),50); }
+function renameSelected(){ if(state.selection.length!==1) return; const f=state.files.find(x=>x.id===state.selection[0]); if(!f) return; state.pendingAction='rename'; state.renameTarget=f.id; document.getElementById('nameModalTitle').textContent='Rename'; document.getElementById('nameInput').value=f.name; document.getElementById('nameConfirmBtn').textContent='Rename'; openModal('nameModal'); setTimeout(()=>{const i=document.getElementById('nameInput');i.focus();i.select();},50); }
+function confirmName(){ const val=document.getElementById('nameInput').value.trim(); if(!val){ toast('Name cannot be empty'); return; } if(state.pendingAction==='newFolder'){ if(state.files.some(f=>f.path===state.currentPath&&f.name===val&&f.type==='folder')){ toast('Folder already exists'); return; } state.files.push({id:uid(),name:val,type:'folder',path:state.currentPath,size:0,modified:Date.now()}); toast('Folder "'+val+'" created'); } else if(state.pendingAction==='rename'&&state.renameTarget){ const f=state.files.find(x=>x.id===state.renameTarget); if(f){ const old=f.name; f.name=val; f.modified=Date.now(); if(f.type==='file'){ const dotIdx=val.lastIndexOf('.'); f.ext=dotIdx>-1?val.slice(dotIdx+1).toLowerCase():''; } toast('Renamed "'+old+'" to "'+val+'"'); } } saveState(); closeModal('nameModal'); render(); }
+
+function deleteSelected(){ if(!state.selection.length) return; const names=state.selection.map(id=>state.files.find(x=>x.id===id)?.name).filter(Boolean); document.getElementById('deleteConfirmMsg').textContent=`Delete ${names.length} item${names.length>1?'s':''}: ${names.slice(0,3).join(', ')}${names.length>3?'…':''}`; openModal('deleteModal'); }
+function confirmDelete(){ closeModal('deleteModal'); const toDelete=new Set(); function collect(ids){ ids.forEach(id=>{ toDelete.add(id); const f=state.files.find(x=>x.id===id); if(f&&f.type==='folder'){ const cp=f.path+f.name+'/'; const ch=state.files.filter(x=>x.path.startsWith(cp)).map(x=>x.id); if(ch.length) collect(ch); } }); } collect(state.selection); const count=state.selection.length; state.files=state.files.filter(f=>!toDelete.has(f.id)); toast(`Deleted ${count} item${count>1?'s':''}`); state.selection=[]; saveState(); render(); updateSelBar(); }
+function downloadSelected(){ if(!state.selection.length) return; const files=state.selection.map(id=>state.files.find(x=>x.id===id)).filter(f=>f&&f.type==='file'); if(!files.length){ toast('Select a file to download'); return; } files.forEach(f=>{ const blob=new Blob([`[HYTRIX Cloud file: ${f.name}]`],{type:'application/octet-stream'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=f.name; a.style.display='none'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url), 1000); }); toast(`Downloading ${files.length} file${files.length>1?'s':''}`); }
+function moveSelected(){ if(!state.selection.length) return; const selPaths=new Set(); state.selection.forEach(id=>{ const f=state.files.find(x=>x.id===id); if(f&&f.type==='folder') selPaths.add(f.path+f.name+'/'); }); const folders=state.files.filter(f=>f.type==='folder'&&!state.selection.includes(f.id)&&![...selPaths].some(sp=>f.path.startsWith(sp))); const sel=document.getElementById('moveDest'); sel.innerHTML=`<option value="/">/ (Root)</option>`+folders.map(f=>`<option value="${esc(f.path+f.name+'/') }">${f.path+f.name}/</option>`).join(''); openModal('moveModal'); }
+function confirmMove(){ const dest=document.getElementById('moveDest').value; state.selection.forEach(id=>{ const f=state.files.find(x=>x.id===id); if(!f) return; if(f.type==='folder'){ const oldBase=f.path+f.name+'/'; const newBase=dest+f.name+'/'; state.files.forEach(c=>{ if(c.path.startsWith(oldBase)) c.path=newBase+c.path.slice(oldBase.length); }); } f.path=dest; }); toast('Moved '+state.selection.length+' item'+(state.selection.length>1?'s':'')); state.selection=[]; closeModal('moveModal'); saveState(); render(); updateSelBar(); }
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+// Close modal when clicking the backdrop
+document.addEventListener('click',e=>{ if(e.target.classList.contains('modal-bg')) e.target.classList.remove('open'); });
+function fmtSize(b){ if(b===0) return '0 B'; const u=['B','KB','MB','GB','TB']; let i=0; while(b>=1024&&i<u.length-1){b/=1024;i++;} return b.toFixed(i>0?1:0)+' '+u[i]; }
+function fmtDate(ts){ return new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+let toastTimer;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2500); }
+
+// ── Login ──
+const DEMO_EMAIL = 'demo@hytrix.cloud';
+const DEMO_PASSWORD = 'demo1234';
+const AUTH_KEY = 'hytrixcloud_auth';
+// ⚠️ Replace with your Google OAuth Client ID from console.cloud.google.com
+const GOOGLE_CLIENT_ID = '166163929010-rjcd3ciahiu4uc4levg8vnq6asjoosqg.apps.googleusercontent.com';
+
+function checkAuth(){
+  const saved = sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY);
+  if(saved){
+    try{ showApp(JSON.parse(saved)); } catch(e){ showApp({}); }
+  }
+}
+
+function launchOAuthPopup(){
+  const params = new URLSearchParams({
+    client_id: GOOGLE_CLIENT_ID,
+    redirect_uri: location.origin + location.pathname,
+    response_type: 'token',
+    scope: 'openid email profile',
+    prompt: 'select_account'
+  });
+  const w = 500, h = 620;
+  const left = Math.round(screen.width/2 - w/2);
+  const top = Math.round(screen.height/2 - h/2);
+  const popup = window.open(
+    'https://accounts.google.com/o/oauth2/v2/auth?' + params,
+    'google_oauth',
+    `width=${w},height=${h},left=${left},top=${top},toolbar=no,menubar=no`
+  );
+  if(!popup){
+    document.getElementById('loginErrorMsg').textContent = 'Popup was blocked. Please allow popups for this site and try again.';
+    document.getElementById('loginError').classList.add('show');
+    return;
+  }
+  const timer = setInterval(() => {
+    try {
+      if(!popup || popup.closed){ clearInterval(timer); return; }
+      const url = popup.location.href;
+      if(url.includes(location.hostname)){
+        const hash = new URLSearchParams(popup.location.hash.slice(1));
+        const accessToken = hash.get('access_token');
+        const error = hash.get('error');
+        popup.close(); clearInterval(timer);
+        if(error){
+          document.getElementById('loginErrorMsg').textContent = 'Google sign-in was cancelled.';
+          document.getElementById('loginError').classList.add('show');
+        } else if(accessToken){
+          // Fetch user info using the access token
+          fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+            headers: { Authorization: 'Bearer ' + accessToken }
+          })
+          .then(r => r.json())
+          .then(info => {
+            const user = { name: info.name, email: info.email, picture: info.picture, provider: 'google' };
+            handleGoogleUser(user);
+          })
+          .catch(() => {
+            document.getElementById('loginErrorMsg').textContent = 'Google sign-in failed. Please try again.';
+            document.getElementById('loginError').classList.add('show');
+          });
+        }
+      }
+    } catch(e){ /* cross-origin, still waiting */ }
+  }, 300);
+}
+
+function signInWithGoogle(){
+  if(GOOGLE_CLIENT_ID !== 'YOUR_GOOGLE_CLIENT_ID'){
+    const launch = () => {
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleCredential,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        ux_mode: 'popup'
+      });
+      // Remove any existing overlay first
+      const old = document.getElementById('gsiOverlay');
+      if(old) old.remove();
+      const overlay = document.createElement('div');
+      overlay.id = 'gsiOverlay';
+      overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1200;padding:1.5rem';
+      overlay.innerHTML = `<div style="background:#fff;border-radius:16px;padding:2rem 2rem 1.5rem;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.25)">
+        <svg width="74" height="24" viewBox="0 0 74 24" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:14px">
+          <path d="M9.24 8.19v2.46h5.88c-.18 1.38-.64 2.37-1.37 3.1-1.02 1.02-2.3 1.62-4.51 1.62-3.58 0-6.36-2.9-6.36-6.52s2.78-6.52 6.36-6.52c1.94 0 3.35.76 4.39 1.74l1.72-1.72C13.84 1.08 12.02 0 9.24 0 4.28 0 .11 4.02.11 9s4.17 9 9.13 9c2.68 0 4.7-.88 6.28-2.52 1.62-1.62 2.13-3.91 2.13-5.75 0-.57-.04-1.1-.13-1.54H9.24z" fill="#4285F4"/>
+          <path d="M25 6.19c-3.21 0-5.83 2.44-5.83 5.81 0 3.34 2.62 5.81 5.83 5.81s5.83-2.47 5.83-5.81c0-3.37-2.62-5.81-5.83-5.81zm0 9.33c-1.76 0-3.28-1.45-3.28-3.52 0-2.09 1.52-3.52 3.28-3.52s3.28 1.43 3.28 3.52c0 2.07-1.52 3.52-3.28 3.52z" fill="#EA4335"/>
+          <path d="M53.58 7.49h-.09c-.57-.68-1.67-1.3-3.06-1.3C47.53 6.19 45 8.72 45 12c0 3.26 2.53 5.81 5.43 5.81 1.39 0 2.49-.62 3.06-1.32h.09v.81c0 2.21-1.19 3.4-3.1 3.4-1.56 0-2.53-1.13-2.93-2.08l-2.22.92c.64 1.54 2.33 3.46 5.15 3.46 2.99 0 5.52-1.76 5.52-6.05V6.49h-2.42v1zm-2.93 8.03c-1.76 0-3.1-1.5-3.1-3.52 0-2.05 1.34-3.52 3.1-3.52 1.74 0 3.1 1.49 3.1 3.54 0 2.03-1.36 3.5-3.1 3.5z" fill="#4285F4"/>
+          <path d="M38 6.19c-3.21 0-5.83 2.44-5.83 5.81 0 3.34 2.62 5.81 5.83 5.81s5.83-2.47 5.83-5.81c0-3.37-2.62-5.81-5.83-5.81zm0 9.33c-1.76 0-3.28-1.45-3.28-3.52 0-2.09 1.52-3.52 3.28-3.52s3.28 1.43 3.28 3.52c0 2.07-1.52 3.52-3.28 3.52z" fill="#FBBC05"/>
+          <path d="M58 .24h2.51v17.57H58z" fill="#34A853"/>
+          <path d="M63.01 11.87c.04-2.25 1.86-3.68 3.51-3.68 1.17 0 2.16.58 2.49 1.42l-6 2.26zm8.55 2.09c-.52 1.39-1.89 3.85-5.04 3.85-3.12 0-5.59-2.46-5.59-5.81 0-3.26 2.46-5.81 5.87-5.81 2.73 0 5.01 1.84 5.01 5.81v.2H61.5c.07 1.93 1.56 3.22 3.08 3.22 1.5 0 2.28-.8 2.79-1.88l2.19.42z" fill="#EA4335"/>
+        </svg>
+        <p style="font-size:13px;color:#555;margin-bottom:1.25rem">Sign in to continue to HYTRIX Cloud</p>
+        <div id="gsiBtnContainer" style="display:flex;justify-content:center"></div>
+        <button onclick="document.getElementById('gsiOverlay').remove()" style="margin-top:14px;font-size:12px;color:#1d4ed8;background:none;border:none;cursor:pointer;font-family:var(--font-sans)">Cancel</button>
+      </div>`;
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', e => { if(e.target === overlay) overlay.remove(); });
+      google.accounts.id.renderButton(document.getElementById('gsiBtnContainer'), {
+        theme: 'outline', size: 'large', width: 260, text: 'signin_with', shape: 'rectangular'
+      });
+    };
+    if(typeof google !== 'undefined' && google.accounts){
+      launch();
+    } else {
+      // Poll until GSI is ready (up to 10 seconds)
+      let attempts = 0;
+      const poll = setInterval(() => {
+        attempts++;
+        if(typeof google !== 'undefined' && google.accounts){
+          clearInterval(poll);
+          launch();
+        } else if(attempts > 50){
+          clearInterval(poll);
+          // GSI failed to load — fall back to standard OAuth popup
+          launchOAuthPopup();
+        }
+      }, 200);
+    }
+    return;
+  }
+  // Demo mode: show a mock Google account picker
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1200;padding:1.5rem';
+  const accounts = [
+    { name:'Alex Johnson', email:'alex.johnson@gmail.com', initials:'AJ', color:'#4285F4' },
+    { name:'Demo User', email:'demo@hytrix.cloud', initials:'DU', color:'#34A853' },
+  ];
+  overlay.innerHTML = `
+    <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:16px;width:100%;max-width:360px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.25)">
+      <div style="padding:24px 24px 16px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:center">
+        <svg width="74" height="24" viewBox="0 0 74 24" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:12px">
+          <path d="M9.24 8.19v2.46h5.88c-.18 1.38-.64 2.37-1.37 3.1-1.02 1.02-2.3 1.62-4.51 1.62-3.58 0-6.36-2.9-6.36-6.52s2.78-6.52 6.36-6.52c1.94 0 3.35.76 4.39 1.74l1.72-1.72C13.84 1.08 12.02 0 9.24 0 4.28 0 .11 4.02.11 9s4.17 9 9.13 9c2.68 0 4.7-.88 6.28-2.52 1.62-1.62 2.13-3.91 2.13-5.75 0-.57-.04-1.1-.13-1.54H9.24z" fill="#4285F4"/>
+          <path d="M25 6.19c-3.21 0-5.83 2.44-5.83 5.81 0 3.34 2.62 5.81 5.83 5.81s5.83-2.47 5.83-5.81c0-3.37-2.62-5.81-5.83-5.81zm0 9.33c-1.76 0-3.28-1.45-3.28-3.52 0-2.09 1.52-3.52 3.28-3.52s3.28 1.43 3.28 3.52c0 2.07-1.52 3.52-3.28 3.52z" fill="#EA4335"/>
+          <path d="M53.58 7.49h-.09c-.57-.68-1.67-1.3-3.06-1.3C47.53 6.19 45 8.72 45 12c0 3.26 2.53 5.81 5.43 5.81 1.39 0 2.49-.62 3.06-1.32h.09v.81c0 2.21-1.19 3.4-3.1 3.4-1.56 0-2.53-1.13-2.93-2.08l-2.22.92c.64 1.54 2.33 3.46 5.15 3.46 2.99 0 5.52-1.76 5.52-6.05V6.49h-2.42v1zm-2.93 8.03c-1.76 0-3.1-1.5-3.1-3.52 0-2.05 1.34-3.52 3.1-3.52 1.74 0 3.1 1.49 3.1 3.54 0 2.03-1.36 3.5-3.1 3.5z" fill="#4285F4"/>
+          <path d="M38 6.19c-3.21 0-5.83 2.44-5.83 5.81 0 3.34 2.62 5.81 5.83 5.81s5.83-2.47 5.83-5.81c0-3.37-2.62-5.81-5.83-5.81zm0 9.33c-1.76 0-3.28-1.45-3.28-3.52 0-2.09 1.52-3.52 3.28-3.52s3.28 1.43 3.28 3.52c0 2.07-1.52 3.52-3.28 3.52z" fill="#FBBC05"/>
+          <path d="M58 .24h2.51v17.57H58z" fill="#34A853"/>
+          <path d="M63.01 11.87c.04-2.25 1.86-3.68 3.51-3.68 1.17 0 2.16.58 2.49 1.42l-6 2.26zm8.55 2.09c-.52 1.39-1.89 3.85-5.04 3.85-3.12 0-5.59-2.46-5.59-5.81 0-3.26 2.46-5.81 5.87-5.81 2.73 0 5.01 1.84 5.01 5.81v.2H61.5c.07 1.93 1.56 3.22 3.08 3.22 1.5 0 2.28-.8 2.79-1.88l2.19.42z" fill="#EA4335"/>
+        </svg>
+        <p style="font-size:13px;color:var(--color-text-secondary);margin:0">Choose an account to continue to HYTRIX Cloud</p>
+      </div>
+      <div id="googleAccountList">
+        ${accounts.map(a => `
+          <div onclick="window._googlePickAccount('${a.email}','${a.name}')" style="display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;transition:background 0.15s" onmouseenter="this.style.background='var(--color-background-secondary)'" onmouseleave="this.style.background='transparent'">
+            <span style="width:36px;height:36px;border-radius:50%;background:${a.color};display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#fff;flex-shrink:0">${a.initials}</span>
+            <div style="min-width:0">
+              <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${a.name}</div>
+              <div style="font-size:12px;color:var(--color-text-secondary)">${a.email}</div>
+            </div>
+          </div>`).join('')}
+        <div onclick="window._googlePickAccount()" style="display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;transition:background 0.15s" onmouseenter="this.style.background='var(--color-background-secondary)'" onmouseleave="this.style.background='transparent'">
+          <span style="width:36px;height:36px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:var(--color-text-secondary);flex-shrink:0">+</span>
+          <div style="font-size:13px;color:var(--color-text-secondary)">Use another account</div>
+        </div>
+      </div>
+      <div style="padding:12px 20px;border-top:0.5px solid var(--color-border-tertiary);text-align:center">
+        <button onclick="this.closest('[style*=fixed]').remove()" style="font-size:12px;color:#1d4ed8;background:none;border:none;cursor:pointer;font-family:var(--font-sans)">Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if(e.target === overlay) overlay.remove(); });
+  window._googlePickAccount = (email, name) => {
+    overlay.remove();
+    if(!email){
+      // "Use another account" — prompt for any email
+      const custom = prompt('Enter a Google email address:');
+      if(!custom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(custom)) return;
+      email = custom; name = custom.split('@')[0];
+    }
+    const user = { name: name||email, email, picture: null, provider: 'google' };
+    handleGoogleUser(user);
+  };
+}
+
+// Called by Google Identity Services after user picks account
+function handleGoogleCredential(response){
+  try {
+    const overlay = document.getElementById('gsiOverlay');
+    if(overlay) overlay.remove();
+    const payload = JSON.parse(atob(response.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+    const user = { name: payload.name, email: payload.email, picture: payload.picture, provider: 'google' };
+    handleGoogleUser(user);
+  } catch(e){
+    document.getElementById('loginErrorMsg').textContent = 'Google sign-in failed. Please try again.';
+    document.getElementById('loginError').classList.add('show');
+  }
+}
+
+function handleGoogleUser(user){
+  const users = getUsers();
+  const existing = users.find(u => u.email === user.email);
+  if(existing){
+    // Existing user — sign in directly
+    sessionStorage.setItem(AUTH_KEY, JSON.stringify(user));
+    document.getElementById('loginError').classList.remove('show');
+    showApp(user);
+  } else {
+    // New user — save to users list and show signup tab with details pre-filled
+    const newUser = { name: user.name, email: user.email, pw: null, provider: 'google', picture: user.picture };
+    users.push(newUser);
+    saveUsers(users);
+    // Switch to signup tab and pre-fill fields
+    switchTab('signup');
+    document.getElementById('signupName').value = user.name || '';
+    document.getElementById('signupEmail').value = user.email || '';
+    document.getElementById('signupEmail').readOnly = true;
+    document.getElementById('signupEmail').style.opacity = '0.6';
+    // Hide password fields for Google users
+    const pwFields = document.getElementById('signupPassword').closest('.form-group');
+    const confirmFields = document.getElementById('signupConfirm').closest('.form-group');
+    if(pwFields) pwFields.style.display = 'none';
+    if(confirmFields) confirmFields.style.display = 'none';
+    // Show a welcome notice
+    const notice = document.createElement('div');
+    notice.id = 'googleWelcomeNotice';
+    notice.style.cssText = 'background:#dcfce7;border:1px solid #86efac;color:#15803d;border-radius:8px;padding:10px 13px;font-size:13px;margin-bottom:12px;display:flex;align-items:center;gap:8px';
+    notice.innerHTML = `<i class="ti ti-brand-google" style="font-size:16px;flex-shrink:0"></i><span>Signed in as <b>${user.email}</b>. Complete your profile to finish.</span>`;
+    const signupPanel = document.getElementById('signupPanel');
+    const firstChild = signupPanel.querySelector('.form-group');
+    if(firstChild) signupPanel.insertBefore(notice, firstChild);
+    // Override submit button to go directly to app
+    const submitBtn = signupPanel.querySelector('button[onclick*="submitSignup"]');
+    if(submitBtn){
+      submitBtn.textContent = 'Complete Sign Up';
+      submitBtn.onclick = () => {
+        const n = document.getElementById('signupNotice');
+        if(n) n.remove();
+        const gn = document.getElementById('googleWelcomeNotice');
+        if(gn) gn.remove();
+        document.getElementById('signupEmail').readOnly = false;
+        document.getElementById('signupEmail').style.opacity = '';
+        if(pwFields) pwFields.style.display = '';
+        if(confirmFields) confirmFields.style.display = '';
+        // Show success then switch to sign in
+        const successBox = document.getElementById('signupSuccess');
+        const successMsg = document.getElementById('signupSuccessMsg');
+        if(successBox && successMsg){
+          successMsg.textContent = `Account created for ${user.email}. You can now sign in with Google anytime.`;
+          successBox.classList.add('show');
+        }
+        sessionStorage.setItem(AUTH_KEY, JSON.stringify(user));
+        setTimeout(() => {
+          switchTab('signin');
+          // Auto sign in after short delay
+          setTimeout(() => {
+            document.getElementById('loginError').classList.remove('show');
+            showApp(user);
+          }, 800);
+        }, 1500);
+      };
+    }
+  }
+}
+
+
+
+function submitLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  const errBox = document.getElementById('loginError');
+  const errMsg = document.getElementById('loginErrorMsg');
+  if(email === DEMO_EMAIL && pw === DEMO_PASSWORD){
+    errBox.classList.remove('show');
+    const user = { name: 'Demo User', email: DEMO_EMAIL, provider: 'demo' };
+    if(document.getElementById('rememberMe').checked) localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+    sessionStorage.setItem(AUTH_KEY, JSON.stringify(user));
+    showApp(user);
+  } else {
+    const users = getUsers();
+    const found = users.find(u=>u.email===email && u.pw===pw);
+    if(found){
+      errBox.classList.remove('show');
+      const user = {name: found.name, email: found.email, provider:'email'};
+      if(document.getElementById('rememberMe').checked) localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+      sessionStorage.setItem(AUTH_KEY, JSON.stringify(user));
+      showApp(user);
+    } else {
+      errMsg.textContent = 'Incorrect email or password. Please try again.';
+      errBox.classList.add('show');
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginPassword').focus();
+    }
+  }
+}
+
+function showApp(user){
+  document.getElementById('loginPage').classList.add('hidden');
+  // Show user info in topbar
+  if(user && user.email){
+    const topbar = document.querySelector('.topbar');
+    const existing = document.getElementById('topbarUser');
+    if(!existing && topbar){
+      const avatarHTML = user.picture
+        ? `<img src="${user.picture}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:0.5px solid var(--color-border-tertiary)" alt="">`
+        : `<span style="width:28px;height:28px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500">${(user.name||user.email)[0].toUpperCase()}</span>`;
+      const div = document.createElement('div');
+      div.id = 'topbarUser';
+      div.style.cssText = 'display:flex;align-items:center;gap:8px;position:relative';
+      div.title = user.email;
+      div.innerHTML = avatarHTML + `<span style="font-size:13px;color:var(--color-text-secondary);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${user.name||user.email}</span>`
+        + `<button id="logoutBtn" title="Sign out" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:12px;font-family:var(--font-sans);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);cursor:pointer;transition:background 0.15s,color 0.15s;margin-left:2px"><i class="ti ti-logout" style="font-size:14px"></i>Sign out</button>`;
+      div.querySelector('#logoutBtn').onmouseenter = e => { e.currentTarget.style.background='var(--color-background-danger)'; e.currentTarget.style.color='var(--color-text-danger)'; e.currentTarget.style.borderColor='var(--color-border-danger)'; };
+      div.querySelector('#logoutBtn').onmouseleave = e => { e.currentTarget.style.background='transparent'; e.currentTarget.style.color='var(--color-text-secondary)'; e.currentTarget.style.borderColor='var(--color-border-secondary)'; };
+      div.querySelector('#logoutBtn').onclick = () => {
+        sessionStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem(AUTH_KEY);
+        location.reload();
+      };
+      topbar.appendChild(div);
+    }
+  }
+}
+
+function togglePw(inputId, iconId){
+  const input = document.getElementById(inputId);
+  const icon = document.getElementById(iconId);
+  if(input.type==='password'){ input.type='text'; icon.className='ti ti-eye-off'; }
+  else { input.type='password'; icon.className='ti ti-eye'; }
+}
+
+function clearLoginError(){
+  const box = document.getElementById('loginError');
+  if(box) box.classList.remove('show');
+}
+function clearSignupError(){
+  document.getElementById('signupError').classList.remove('show');
+}
+
+function checkPasswordStrength(pw){
+  const bar = document.getElementById('pwStrengthBar');
+  const label = document.getElementById('pwStrengthLabel');
+  if(!pw){ bar.style.width='0%'; label.textContent=''; return; }
+  let score = 0;
+  if(pw.length >= 8) score++;
+  if(pw.length >= 12) score++;
+  if(/[A-Z]/.test(pw)) score++;
+  if(/[0-9]/.test(pw)) score++;
+  if(/[^A-Za-z0-9]/.test(pw)) score++;
+  const levels = [
+    {pct:'20%', color:'#dc2626', text:'Very weak'},
+    {pct:'40%', color:'#f97316', text:'Weak'},
+    {pct:'60%', color:'#eab308', text:'Fair'},
+    {pct:'80%', color:'#22c55e', text:'Strong'},
+    {pct:'100%', color:'#16a34a', text:'Very strong'},
+  ];
+  const lvl = levels[Math.min(score-1, 4)] || levels[0];
+  bar.style.width = lvl.pct;
+  bar.style.background = lvl.color;
+  label.textContent = lvl.text;
+  label.style.color = lvl.color;
+}
+
+function openForgot(){
+  const email = document.getElementById('loginEmail').value.trim();
+  if(email) document.getElementById('forgotEmail').value = email;
+  document.getElementById('forgotMsg').style.display='none';
+  document.getElementById('forgotOverlay').classList.add('open');
+}
+
+function submitForgot(){
+  const email = document.getElementById('forgotEmail').value.trim();
+  const msg = document.getElementById('forgotMsg');
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    msg.style.cssText='display:block;background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;border-radius:8px;padding:8px 11px';
+    msg.textContent='Please enter a valid email address.';
+    return;
+  }
+  msg.style.cssText='display:block;background:#dcfce7;border:1px solid #86efac;color:#16a34a;border-radius:8px;padding:8px 11px';
+  msg.textContent='✓ Reset link sent to ' + email + ' (demo mode — no email sent)';
+  setTimeout(()=>{ document.getElementById('forgotOverlay').classList.remove('open'); }, 2500);
+}
+
+function switchTab(tab){
+  const isSignup = tab === 'signup';
+  document.getElementById('signinPanel').style.display = isSignup ? 'none' : '';
+  document.getElementById('signupPanel').style.display = isSignup ? '' : 'none';
+  document.getElementById('tabSignIn').classList.toggle('active', !isSignup);
+  document.getElementById('tabSignUp').classList.toggle('active', isSignup);
+}
+
+const USERS_KEY = 'hytrixcloud_users';
+function getUsers(){ try{ return JSON.parse(localStorage.getItem(USERS_KEY)||'[]'); }catch(e){ return []; } }
+function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+function submitSignup(){
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pw = document.getElementById('signupPassword').value;
+  const confirm = document.getElementById('signupConfirm').value;
+  // Clear previous inline errors
+  ['nameMsg','emailMsg','pwMsg','confirmMsg'].forEach(id=>{ document.getElementById(id).classList.remove('show'); });
+  ['signupName','signupEmail','signupPassword','signupConfirm'].forEach(id=>{ document.getElementById(id).classList.remove('field-error'); });
+  document.getElementById('signupError').classList.remove('show');
+  let valid = true;
+  if(!name){ document.getElementById('signupName').classList.add('field-error'); document.getElementById('nameMsg').classList.add('show'); valid=false; }
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ document.getElementById('signupEmail').classList.add('field-error'); document.getElementById('emailMsg').classList.add('show'); valid=false; }
+  if(pw.length < 8){ document.getElementById('signupPassword').classList.add('field-error'); document.getElementById('pwMsg').classList.add('show'); valid=false; }
+  if(pw !== confirm){ document.getElementById('signupConfirm').classList.add('field-error'); document.getElementById('confirmMsg').classList.add('show'); valid=false; }
+  if(!valid) return;
+  const users = getUsers();
+  if(users.find(u=>u.email===email)){
+    document.getElementById('signupErrorMsg').textContent='An account with this email already exists.';
+    document.getElementById('signupError').classList.add('show'); return;
+  }
+  users.push({name, email, pw});
+  saveUsers(users);
+  document.getElementById('signupSuccessMsg').textContent='Account created! Signing you in…';
+  document.getElementById('signupSuccess').classList.add('show');
+  const btn = document.getElementById('signupBtn');
+  btn.disabled = true;
+  setTimeout(()=>{
+    const user = {name, email, provider:'email'};
+    sessionStorage.setItem(AUTH_KEY, JSON.stringify(user));
+    showApp(user);
+  }, 1000);
+}
+
+function toggleSignupPw(inputId, iconId){ togglePw(inputId, iconId); }
+
+checkAuth();
+loadState();
+</script>
+</body>
+</html>
